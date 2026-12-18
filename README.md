@@ -26,37 +26,6 @@ The export also omits exploratory notebooks and
 the original machine-specific overnight launcher. Commands that consume saved
 models or experiment outputs require those files from your own runs.
 
-## Upload this repository
-
-Download `picvae-website-code-and-data.zip` (approximately 134 MB) and extract it
-on your computer. Publish the extracted contents, keeping `index.html`,
-`styles.css`, `.nojekyll`, `.gitignore`, `assets/`, and the source/data folders at
-the repository root. GitHub does not unpack an uploaded ZIP into a website or
-source tree.
-
-The package contains 313 files, so GitHub Desktop or Git is the simplest upload
-method. GitHub's browser uploader accepts up to 100 files at a time; see the
-[upload instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
-
-Using GitHub Desktop:
-
-1. Create a private repository on GitHub, or use the repository already created
-   for this work. Clone it to your computer with GitHub Desktop.
-2. Copy the extracted package contents into that clone, including `.gitignore`
-   and `.nojekyll`. `index.html` must be at the top level.
-3. In GitHub Desktop, review the changes, commit them to `main`, then click
-   **Push origin**. Keep the dataset recordings compressed as provided.
-4. In Anonymous GitHub, grant the connected account/app access to this repository
-   and create an anonymized copy from its GitHub URL and `main` branch.
-5. Share its website view for the landing page and its repository view for the
-   code and datasets. The website view uses `anonymous.4open.science`;
-   `github.io` is the separate GitHub Pages service.
-
-Hosting the static page does not require installing Python dependencies or
-unpacking the recordings. The unpack command below is for running the models.
-For later updates, replace the changed files, commit, and push again. Keep
-`index.html` and `assets/paper.pdf` together when updating the embedded paper.
-
 ## Environment and data
 
 Use Python 3.12 and the dependencies in `requirements.yml` for PIC-VAE.
