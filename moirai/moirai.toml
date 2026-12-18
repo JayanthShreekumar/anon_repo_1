@@ -1,0 +1,107 @@
+# Graph, sensors and sampling match PIC-VAE r30. Fine-tuning settings below are
+# specific to Moirai; PIC-VAE latent dimensions, losses and curriculum are omitted.
+[graph]
+name = "wr_icm"
+description = "WR engine causal graph for the Moirai RQ1 comparison."
+nodes = ["C", "I", "R", "P", "D", "F", "H", "E", "Y", "M"]
+edges = [
+  ["C", "D"], ["P", "D"], ["D", "F"], ["I", "M"], ["F", "M"],
+  ["E", "Y"], ["H", "Y"], ["M", "R"], ["M", "Y"]
+]
+target_node = "Y"
+masked_reconstruction_nodes = ["R", "D", "F", "Y"]
+
+[state_space]
+contemporaneous = true
+temporal_self_edges = true
+default_sample_rate_hz = 0.5
+default_context_seconds = 32
+default_stride_seconds = 32
+default_chunk_length = 8
+default_regular_chunk_stride = 8
+default_transition_chunk_stride = 1
+
+[data]
+data_dir = "datasets/wr_data"
+boundaries_csv = "outputs/manual_regimes/manual_regime_boundaries.csv"
+normalize = true
+
+[moirai]
+# Supported pretrained checkpoints (Moirai 1.x):       d_model   layers
+# Salesforce/moirai-1.1-R-small                         384       6
+# Salesforce/moirai-1.1-R-base                          768      12
+# Salesforce/moirai-1.1-R-large                        1024      24
+# Salesforce/moirai-1.0-R-small                         384       6
+# Salesforce/moirai-1.0-R-base                          768      12
+# Salesforce/moirai-1.0-R-large                        1024      24
+# d_model is the hidden representation width per token, not a VAE latent_dim.
+# Width/depth come from the checkpoint; change pretrained to select a model.
+# Values are recorded in each checkpoint's Hugging Face config.json.
+# Moirai 2 and Moirai-MoE require different adapters and are unsupported here.
+pretrained = "Salesforce/moirai-1.1-R-small"
+# Omit patch_size to use samples/window (16 here); --patch-size overrides it.
+batch_size = 8
+epochs = 20
+learning_rate = 5e-7
+weight_decay = 0.1
+grad_clip_norm = 1.0
+num_samples = 300
+threshold_percentile = 99.0
+seed = 7
+device = "cuda:1"
+
+[wandb]
+enabled = true
+project = "moirai_rq1"
+entity = ""
+tags = ["moirai", "rq1", "graph-conditioned"]
+
+[nodes.C]
+label = "throttle"
+kind = "observed"
+channels = ["HirthThrottleP"]
+
+[nodes.I]
+label = "intake"
+kind = "observed"
+channels = ["HirthAirTempP"]
+
+[nodes.R]
+label = "RPM"
+kind = "observed"
+channels = ["RPMport"]
+
+[nodes.P]
+label = "fuel-pressure"
+kind = "observed"
+channels = ["HirthFuelPressureP"]
+
+[nodes.D]
+label = "duration"
+kind = "observed"
+channels = ["InjDurrationP"]
+
+[nodes.F]
+label = "fuel-rate"
+kind = "observed"
+channels = ["HirthFuelRateP"]
+
+[nodes.H]
+label = "head-temp"
+kind = "observed"
+channels = ["CHTempPort"]
+
+[nodes.E]
+label = "env"
+kind = "observed"
+channels = ["AirTemp1", "RelHumidity1"]
+
+[nodes.Y]
+label = "EGT"
+kind = "observed"
+channels = ["EGTp"]
+
+[nodes.M]
+label = "combustion-dynamics"
+kind = "latent_deterministic"
+channels = []

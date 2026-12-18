@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Anonymous Authors">
+  <meta name="description" content="PIC-VAE combines physical structure and learned dynamics for probabilistic sensor prediction, anomaly detection, and model-based counterfactuals.">
+  <meta property="og:title" content="PIC-VAE">
+  <meta property="og:description" content="A Physics-Informed Causal Variational Autoencoder for Real-Time Anomaly Detection. Anonymous Authors.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light">
+  <title>PIC-VAE · Anonymous Authors</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="wordmark" href="#top">PIC-VAE</a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#counterfactuals">Counterfactuals</a>
+        <a href="#generalization">Generalization</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="paper-title">
+      <h1 id="paper-title">PIC-VAE</h1>
+      <p class="paper-title">A Physics-Informed Causal Variational Autoencoder<br class="desktop-break"> for Real-Time Anomaly Detection</p>
+      <p class="authors">Anonymous Authors</p>
+      <div class="paper-links">
+        <a class="button primary" href="#paper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l4 4v14H6V3h1Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+          Read paper
+        </a>
+        <a class="button secondary" href="#results">Explore results</a>
+      </div>
+      <p class="hero-summary">Learn the dynamics.<br>Check measurements against the context that should explain them.</p>
+    </section>
+
+    <section class="container overview" id="overview" aria-labelledby="overview-title">
+      <h2 class="visually-hidden" id="overview-title">Overview</h2>
+      <figure class="overview-figure">
+        <a href="assets/overview.png" target="_blank" rel="noopener" aria-label="Open the physical-system and causal-graph overview at full resolution">
+          <img src="assets/overview.png" width="2693" height="1663" alt="A drone engine and its physical processes mapped to a causal sensor graph, supporting anomaly detection and counterfactual reasoning.">
+        </a>
+        <figcaption><strong>Overview.</strong> PIC-VAE uses graph-structured latent states for digital twinning, anomaly detection, and model-based counterfactual reasoning.</figcaption>
+      </figure>
+      <div class="abstract prose">
+        <h2>Abstract</h2>
+        <p>Sparse, noisy, and unlabeled data make anomaly detection in cyber-physical systems a challenge. Furthermore, black-box time-series models struggle to distinguish true anomalies from expected discontinuities arising from changes in system dynamics, as they do not explicitly capture the causal relationships among system variables that govern the underlying nonlinear physical mechanisms. To address this gap, we introduce <strong>PIC-VAE</strong>, a physics-informed causal generative model for real-time anomaly detection that combines a variational autoencoder with a state-space structural causal model (SCM) that encodes the functional relationship of the system's physics. Physical priors constrain latent-state dependencies, while learned nonlinear mechanisms capture unknown causal state-level interactions and across-state temporal dynamics. A structure-aware gated propagation mechanism enables context-only reconstruction for anomaly scoring and missing-measurement recovery. PIC-VAE also supports counterfactual “what-if” analyses for human-in-the-loop diagnosis. We evaluate PIC-VAE on real-world heavy-lift drone telemetry and the DAMADICS industrial actuator benchmark. On the drone data, we obtain lower nominal prediction errors than a fine-tuned Moirai transformer baseline. Ablations show that gated state propagation helps sustain anomaly detection under persistent corruption. On DAMADICS, we adapt the graph and retrain PIC-VAE to detect annotated real-world actuator faults. These results demonstrate that the PIC-VAE framework's potential of integrating physical causal knowledge with deep generative learning for robust anomaly detection across complex cyber-physical systems.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <p class="eyebrow">The method</p>
+        <h2 id="method-title">Physical structure. Learned dynamics.</h2>
+        <p>A probabilistic digital twin with an explicit path from context to prediction.</p>
+      </div>
+      <figure>
+        <a href="assets/architecture.png" target="_blank" rel="noopener" aria-label="Open the PIC-VAE architecture at full resolution">
+          <img src="assets/architecture.png" width="4004" height="1458" alt="PIC-VAE architecture: observation-informed posterior, graph-temporal prior, CRPS-based state selection, persistent alerts, and counterfactual intervention.">
+        </a>
+        <figcaption><strong>PIC-VAE architecture.</strong> Left: sensor windows are encoded into noise variables and mapped through a physics-informed SCM to latent states. Center: context-only reconstructions are checked against ground truth and used for gating - rejected measurements trigger the predictive path. Bottom: alerts require <i>ρ</i> consecutive rejections. Right: baseline and transition trajectories share history and non-intervened noise, isolating EGT response to a throttle intervention.</figcaption>
+      </figure>
+      <div class="method-columns">
+        <div>
+          <h3>Predict from context</h3>
+          <p>Withhold the current target measurement. Use current parent states and the target’s latent history to predict its entire window.</p>
+        </div>
+        <div>
+          <h3>Check the observation</h3>
+          <p>Compare predictive samples with the observed window using CRPS. Thresholds are calibrated on nominal validation data.</p>
+        </div>
+        <div>
+          <h3>Choose what propagates</h3>
+          <p>Accept the observation-informed state or substitute the temporal-prior state. Consecutive rejections produce persistent alerts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Experiments</p>
+          <h2 id="results-title">Predicting measurements from their causes</h2>
+          <p>Nominal prediction on seven held-out drone recordings.</p>
+        </div>
+        <figure>
+          <a href="assets/predictions.png" target="_blank" rel="noopener" aria-label="Open the engine-speed and exhaust-temperature prediction examples at full resolution">
+            <img src="assets/predictions.png" width="4200" height="960" alt="Masked predictions over 2,000 seconds: engine speed on the left and exhaust-gas temperature on the right, comparing PIC-VAE, a temporal-only VAE, and Moirai Small.">
+          </a>
+          <figcaption>Example masked reconstructions from PIC-VAE and its temporal-only counterpart over 2000 seconds of one held-out test trajectory. Black denotes the observed signal, <span class="pic-color">green</span> denotes the median by PIC-VAE, <span class="temporal-color">red</span> denotes the median by the temporal-only model, <span class="moirai-color">Blue</span> denotes the median by Moirai-small, and the bands are their respective 90% intervals. Intervals extending beyond the displayed vertical ranges are clipped.</figcaption>
+        </figure>
+        <div class="prose section-copy">
+          <h3>What does the graph contribute?</h3>
+          <p>Removing contemporaneous edges gives a temporal-only counterpart with the same hidden widths and training settings. Across 30 paired configurations, adding parent context reduces mean CRPS by 27.0–51.6%, depending on the sensor. Predictive intervals are sharper, although coverage remains below nominal levels.</p>
+        </div>
+        <figure>
+          <a href="assets/prediction-metrics.png" target="_blank" rel="noopener" aria-label="Open the per-file prediction metric boxplots at full resolution">
+            <img src="assets/prediction-metrics.png" width="2200" height="1056" alt="Per-file RMSE and CRPS boxplots for engine speed, injection duration, fuel rate, and exhaust-gas temperature, comparing three fixed checkpoints.">
+          </a>
+          <figcaption>RQ1 predictive quality across seven held-out test files for the three fixed checkpoints reported in parentheses in Table II. The four left panels show RMSE and the four right panels show CRPS. Colors identify <span class="node-n"><i>N</i>: engine speed</span>, <span class="node-d"><i>D</i>: injection duration</span>, <span class="node-f"><i>F</i>: fuel rate</span>, and <span class="node-y"><i>Y</i>: exhaust-gas temperature</span>.</figcaption>
+        </figure>
+        <p class="note prose">Both baselines use restricted information. Moirai receives current observed parent context and one preceding window; PIC-VAE carries a recurrent latent history. The plots use 32-second windows and the paper’s selected fixed checkpoints, rather than the 30-configuration aggregate.</p>
+
+        <div class="detection-block">
+          <div class="section-heading compact">
+            <h2>Detect faults without trusting every measurement</h2>
+            <p>Persistent single-sensor corruptions: zero replacement, Gaussian noise, and positive or negative bias.</p>
+          </div>
+          <div class="key-results" aria-label="Simulated anomaly detection results">
+            <div><strong>91.71<span>%</span></strong><span>Eligible episodes detected</span></div>
+            <div><strong>0.17<span>%</span></strong><span>Maximum clean-control false-positive rate</span></div>
+          </div>
+          <p class="note prose">At the 99th-percentile validation threshold and two-window persistence. Episode detection pools eligible injected episodes across four monitored nodes, four corruption types, and ten injection seeds. The false-positive rate is the maximum across nodes on uncorrupted test recordings.</p>
+          <details>
+            <summary>Explore the gating ablation</summary>
+            <div class="details-content">
+              <p>No gate always propagates the observation-informed state. Our gate selects a state using predictive agreement. Oracle gate selects the prior when a measurement was effectively corrupted; its alerts still use CRPS and persistence.</p>
+              <figure>
+                <a href="assets/gating-ablation-tpr.png" target="_blank" rel="noopener" aria-label="Open the gating-ablation true-positive rates at full resolution">
+                  <img src="assets/gating-ablation-tpr.png" width="2860" height="1467" alt="Gating ablation true-positive rates versus persistence, with four node columns and four anomaly rows.">
+                </a>
+                <figcaption><strong>RQ4: true-positive rate (TPR) versus alert persistence.</strong> Columns show nodes <i>N,D,F,Y</i>, and rows show zero replacement, Gaussian noise, positive bias, and negative bias.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/gating-ablation-fpr.png" target="_blank" rel="noopener" aria-label="Open the gating-ablation false-positive rates at full resolution">
+                  <img src="assets/gating-ablation-fpr.png" width="2860" height="1467" alt="Gating ablation false-positive rates versus persistence, with four node columns and four anomaly rows.">
+                </a>
+                <figcaption><strong>RQ4: false-positive rate (FPR) versus alert persistence.</strong> Columns show nodes <i>N,D,F,Y</i>, and rows show zero replacement, Gaussian noise, positive bias, and negative bias.</figcaption>
+              </figure>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="counterfactuals" aria-labelledby="counterfactuals-title">
+      <div class="section-heading">
+        <p class="eyebrow">Model-based counterfactuals</p>
+        <h2 id="counterfactuals-title">What if the throttle had changed?</h2>
+        <p>Reuse the same history and abducted innovations. Change the action. Recompute its descendants.</p>
+      </div>
+      <div class="counterfactual-layout">
+        <div class="counterfactual-copy">
+          <h3>From anomaly scoring to intervention</h3>
+          <p>The structural model lets us intervene on the final-window throttle state and predict the resulting exhaust-temperature response. We compare these model-based effects with observed contrasts from matched baseline–transition pairs.</p>
+          <dl class="result-list">
+            <div><dt>Direction agreement</dt><dd>76.01<span>%</span></dd></div>
+            <div><dt>Effect CRPS reduction</dt><dd>17.29<span>%</span></dd></div>
+          </dl>
+          <p class="note">Across 346 matched pairs. CRPS reduction is relative to a zero-effect forecast (57.21 versus 69.17).</p>
+          <p class="research-caveat">These are observational comparisons under the assumed graph. They assess agreement, not identification of the physical counterfactual.</p>
+        </div>
+        <figure>
+          <a href="assets/counterfactuals.png" target="_blank" rel="noopener" aria-label="Open the two counterfactual examples at full resolution">
+            <img src="assets/counterfactuals.png" width="1288" height="1405" alt="Two matched trajectory examples showing throttle interventions and predicted exhaust-temperature responses in the final window.">
+          </a>
+          <figcaption>Selected RQ3 counterfactual examples for 2 baseline-transition trajectory pairs. <span class="moirai-color">Blue</span> denotes the observed baseline trajectory, <span style="color: gray">gray</span> the observed matched transition, <span class="temporal-color">red</span> the final-window throttle intervention, and <span class="pic-color">green</span> the mean counterfactual EGT response - shaded region is its central 90% interval.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section generalization-section" id="generalization" aria-labelledby="generalization-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">A second physical system</p>
+          <h2 id="generalization-title">From a drone engine to an industrial actuator</h2>
+          <p>The same architecture and objective, a different physical graph, and newly learned parameters.</p>
+        </div>
+        <div class="generalization-layout">
+          <div>
+            <figure>
+              <img src="assets/actuator-graph.svg" width="740" height="365" alt="DAMADICS graph: command CV feeds the positioning mediator and rod displacement X; X feeds the flow mediator and flow F. Pressures P1 and P2 and temperature T feed both mediators.">
+              <figcaption>Reduced physics-informed DAMADICS actuator graph used in RQ5. <span class="moirai-color">Blue</span> nodes <i>X,F</i> are monitored targets; dashed nodes <i>M</i><sub>pos</sub>,<i>M</i><sub>flow</sub> are deterministic latent mediators for positioning and valve flow. All other nodes are observed. Temporal self-dependencies at every node are omitted for clarity.</figcaption>
+            </figure>
+          </div>
+          <div class="actuator-results">
+            <h3>Recorded-fault detection</h3>
+            <p class="table-intro">99.5th-percentile validation threshold</p>
+            <table>
+              <caption class="visually-hidden">DAMADICS actuator-level anomaly detection at five persistence settings</caption>
+              <thead><tr><th scope="col">Persistence</th><th scope="col">TPR (%)</th><th scope="col">FPR (%)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1 window</th><td>94.87</td><td>6.00</td></tr>
+                <tr><th scope="row">2 windows</th><td>93.81</td><td>3.76</td></tr>
+                <tr><th scope="row">3 windows</th><td>93.58</td><td>2.99</td></tr>
+                <tr class="highlight"><th scope="row">5 windows</th><td>93.07</td><td>2.20</td></tr>
+                <tr><th scope="row">10 windows</th><td>90.24</td><td>1.34</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container ablations" id="ablations" aria-labelledby="ablations-title">
+      <div class="section-heading compact">
+        <p class="eyebrow">Sensitivity analysis</p>
+        <h2 id="ablations-title">Sampling rate and prediction-window duration</h2>
+        <p>Compare fixed latent dimension with a fixed sample-to-latent ratio.</p>
+      </div>
+      <details>
+        <summary>Sampling rate: 0.125 to 2 Hz</summary>
+        <div class="details-content">
+          <figure>
+            <a href="assets/sampling-rate.png" target="_blank" rel="noopener" aria-label="Open the sampling-rate ablation at full resolution"><img src="assets/sampling-rate.png" width="3600" height="1560" alt="RMSE and CRPS across five sampling rates with fixed latent dimension 8 or a fixed samples-to-latent ratio of 2."></a>
+            <figcaption>Sampling-rate ablation on the drone dataset. Colors identify <span class="node-n"><i>N</i>: engine speed</span>, <span class="node-d"><i>D</i>: injection duration</span>, <span class="node-f"><i>F</i>: fuel rate</span>, and <span class="node-y"><i>Y</i>: exhaust-gas temperature</span>. Solid curves with filled circles denote <i>d</i>=8 and dotted curves with hollow squares denote <i>L</i>/<i>d</i>=2, where <i>L</i> is the number of samples per window. Window duration and stride are fixed at 32 s.</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details>
+        <summary>Window duration: 8 to 128 seconds</summary>
+        <div class="details-content">
+          <figure>
+            <a href="assets/window-duration.png" target="_blank" rel="noopener" aria-label="Open the window-duration ablation at full resolution"><img src="assets/window-duration.png" width="3600" height="1560" alt="RMSE and CRPS across five non-overlapping window durations, with fixed latent dimension or fixed sample-to-latent ratio."></a>
+            <figcaption>Window-length ablation on the drone dataset. Colors identify <span class="node-n"><i>N</i>: engine speed</span>, <span class="node-d"><i>D</i>: injection duration</span>, <span class="node-f"><i>F</i>: fuel rate</span>, and <span class="node-y"><i>Y</i>: exhaust-gas temperature</span>. Solid curves with filled circles denote <i>d</i>=8 and dotted curves with hollow squares denote <i>L</i>/<i>d</i>=2, where <i>L</i> is the number of samples per window. Sampling rate is fixed at 0.5 Hz, and stride equals window duration.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <section class="section container" id="paper" aria-labelledby="paper-heading">
+      <div class="section-heading compact">
+        <h2 id="paper-heading">Paper</h2>
+      </div>
+      <object class="paper-embed" data="assets/paper.pdf?v=0ca962c43dad#view=FitH&amp;zoom=page-width&amp;pagemode=none" type="application/pdf" aria-label="PIC-VAE paper">
+        <p><a href="assets/paper.pdf?v=0ca962c43dad">Open the paper PDF</a> to read it in your browser.</p>
+      </object>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><p>PIC-VAE <span aria-hidden="true">·</span> Anonymous Authors</p></footer>
+</body>
+</html>

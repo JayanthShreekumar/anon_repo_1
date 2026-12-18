@@ -1,0 +1,191 @@
+[graph]
+name = "wr_icm"
+description = "WR engine causal graph used by the direct-noise state-space ICM-VAE."
+nodes = ["C", "I", "N", "P", "D", "F", "H", "E", "Y", "M"]
+edges = [
+  ["C", "D"],
+  ["P", "D"],
+  ["D", "F"],
+  ["I", "M"],
+  ["F", "M"],
+  ["E", "Y"],
+  ["H", "Y"],
+  ["M", "N"],
+  ["M", "Y"]
+]
+target_node = "Y"
+masked_reconstruction_nodes = ["N", "D", "F", "Y"]
+
+[state_space]
+temporal_self_edges = true
+default_sample_rate_hz = 0.5
+default_context_seconds = 32
+default_stride_seconds = 32
+default_chunk_length = 8
+default_regular_chunk_stride = 8
+default_transition_chunk_stride = 1
+
+[experiment]
+name = "new_graph_fb0_r30_src171236"
+output_dir = "outputs/experiments"
+seed = 7
+deterministic = false
+
+[data]
+data_dir = "datasets/wr_data"
+boundaries_csv = "outputs/manual_regimes/manual_regime_boundaries.csv"
+splits = ["train", "val", "test"]
+train_split = "train"
+normalize = true
+
+[dataloader]
+batch_size = 256
+num_workers = 0
+shuffle_train = true
+shuffle_eval = false
+
+[model]
+latent_dim = 8
+hidden_dim = 256
+
+[model.masked_reconstruction]
+enabled = true
+use_observed_target_history = true
+skip_initial_window = true
+
+[model.encoder]
+num_hidden_layers = 2
+use_node_embedding = true
+
+[model.decoder]
+num_hidden_layers = 2
+use_node_embedding = true
+
+[model.affine_scm_flow]
+num_hidden_layers = 2
+min_scale = 0.0001
+
+[model.temporal_prior]
+num_hidden_layers = 2
+min_logvar = -6.0
+max_logvar = 1.0
+initial_logvar = -3.5
+# Set false for the no-time ablation; elapsed seconds are scaled to hours.
+condition_on_elapsed_time = false
+
+[model.regime]
+condition_scm = false
+embedding_dim = 4
+
+[model.vae]
+min_logvar = -8.0
+max_logvar = 4.0
+initial_logvar = -6.0
+sample_eval = false
+
+[loss]
+objective = "icm_vae_state_space"
+reconstruction_weight = 1.0
+masked_reconstruction_weight = 1
+masked_first_difference_weight = 0
+masked_target_z_kl_weight = 0.01
+z_kl_weight = 0.01
+epsilon_kl_weight = 0.01
+free_bits_nats = 0
+
+[curriculum]
+reconstruction_pretrain_epochs = 100
+dynamic_prior_warmup_epochs = 100
+epsilon_kl_warmup_epochs = 100
+full_vae_epochs = 100
+masked_target_warmup_epochs = 50
+masked_target_finetune_epochs = 100
+
+[training]
+learning_rate = 0.0005
+weight_decay = 0.0
+device = "cuda:1"
+grad_clip_norm = 1.0
+log_every = 20
+eval_every = 100
+save_best = true
+max_train_batches = 0
+max_eval_batches = 0
+
+[streaming_evaluation]
+enabled = true
+every = 100
+num_samples = 300
+batch_size = 64
+threshold_percentile = 95
+interval_levels = [0.5, 0.9]
+plot_every = 500
+
+[wandb]
+enabled = true
+project = "wr_affine_icm_flow_new_graph"
+entity = ""
+mode = "online"
+tags = ["icm-vae", "direct-noise", "state-space"]
+watch_model = false
+log_reconstruction_plots = true
+reconstruction_plot_every = 500
+reconstruction_plot_max_chunks = 4
+reconstruction_plot_max_windows = 4
+reconstruction_table_max_chunks = 48
+reconstruction_table_max_windows = 16
+reconstruction_plot_channel = "EGTp"
+log_latent_plots = true
+latent_plot_every = 500
+latent_plot_node = "Y"
+latent_plot_max_chunks = 0
+
+[nodes.C]
+label = "throttle"
+kind = "observed"
+channels = ["HirthThrottleP"]
+
+[nodes.I]
+label = "intake"
+kind = "observed"
+channels = ["HirthAirTempP"]
+
+[nodes.N]
+label = "RPM"
+kind = "observed"
+channels = ["RPMport"]
+
+[nodes.P]
+label = "fuel-pressure"
+kind = "observed"
+channels = ["HirthFuelPressureP"]
+
+[nodes.D]
+label = "duration"
+kind = "observed"
+channels = ["InjDurrationP"]
+
+[nodes.F]
+label = "fuel-rate"
+kind = "observed"
+channels = ["HirthFuelRateP"]
+
+[nodes.H]
+label = "head-temp"
+kind = "observed"
+channels = ["CHTempPort"]
+
+[nodes.E]
+label = "env"
+kind = "observed"
+channels = ["AirTemp1", "RelHumidity1"]
+
+[nodes.Y]
+label = "EGT"
+kind = "observed"
+channels = ["EGTp"]
+
+[nodes.M]
+label = "combustion-dynamics"
+kind = "latent_deterministic"
+channels = []

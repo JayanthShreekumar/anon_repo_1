@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+outputs/
+datasets/**/*.txt
+wandb/
+*.pt
+*.pth
+*.safetensors
+.env
+.aws/
+.codex/
+.agents/

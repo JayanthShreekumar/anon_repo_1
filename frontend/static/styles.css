@@ -1,0 +1,262 @@
+:root {
+  /* Shared semantic colors used by both DOM controls and canvas legends. */
+  --ink: #17201b;
+  --muted: #607067;
+  --surface: #ffffff;
+  --background: #f3f5f2;
+  --line: #d7ddd8;
+  --green: #087f5b;
+  --blue: #2867a8;
+  --violet: #7446a8;
+  --red: #be3f34;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--background);
+  font-family: "Aptos", "Segoe UI", ui-sans-serif, sans-serif;
+}
+
+main {
+  /* Constrain the desktop application to one viewport. The final minmax row
+     absorbs remaining height, allowing both canvases to remain visible. */
+  height: 100vh;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+header p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.state {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.state.ready {
+  border-color: #9bcbb9;
+  color: var(--green);
+}
+
+.toolbar, .injection-controls {
+  /* Compact fixed controls plus a flexible file selector fit in one desktop row. */
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 150px 118px 82px 106px 72px auto auto 36px;
+  align-items: end;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.injection-controls {
+  grid-template-columns: 150px 180px 170px 155px 110px minmax(140px, 1fr);
+}
+.injection-controls p { margin: 0; color: var(--muted); font-size: 11px; }
+
+label {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+select, input, button {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+select, input { padding: 0 7px; }
+
+button {
+  width: auto;
+  padding: 0 11px;
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button.secondary {
+  border-color: #3e4d45;
+  background: #3e4d45;
+}
+
+button.icon {
+  width: 36px;
+  padding: 0;
+  font-size: 14px;
+}
+
+button:disabled, select:disabled, input:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.input-unit { position: relative; display: block; }
+.input-unit input { padding-right: 21px; }
+.input-unit span {
+  position: absolute;
+  right: 7px;
+  top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.timeline {
+  min-height: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline input { width: 100%; height: 20px; accent-color: var(--green); }
+.timeline span {
+  min-width: 180px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.workspace {
+  /* Plots are the primary work area; metrics retain a stable narrow column. */
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.plots {
+  /* Signal receives twice the vertical area of CRPS without fixed pixel heights. */
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  background: var(--surface);
+}
+
+aside {
+  min-height: 0;
+  padding: 9px 11px;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+}
+
+dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+dl div { min-width: 0; padding: 6px 0; border-bottom: 1px solid var(--line); }
+dt { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.legend i {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.legend .actual { background: var(--ink); }
+.legend .clean { height: 0; border-top: 1px dashed #9aa69f; }
+.legend .median { background: var(--blue); }
+.legend .interval { height: 7px; background: rgba(40, 103, 168, .20); }
+.legend .score { background: var(--violet); }
+.legend .threshold { height: 0; border-top: 2px dashed var(--red); }
+.legend .true-positive { height: 8px; background: rgba(8, 127, 91, .16); }
+.legend .false-negative { height: 8px; background: rgba(190, 63, 52, .16); }
+.legend .false-positive { height: 8px; background: rgba(224, 171, 0, .20); }
+.legend .injected { background: #e67e22; }
+.legend .alpha-change { width: 2px; height: 12px; margin-left: 8px; margin-right: 15px; background: var(--green); }
+.legend .rho-change { width: 0; height: 12px; margin-left: 8px; margin-right: 15px; border-left: 2px dashed var(--blue); }
+
+.active-settings { margin: 0 0 6px; color: var(--ink); font-size: 12px; }
+
+pre {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font: 10px/1.35 "Aptos", "Segoe UI", sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1180px) {
+  /* Smaller screens may scroll and wrap controls rather than compressing text. */
+  body { overflow: auto; }
+  main { height: auto; min-height: 100vh; overflow: visible; }
+  .toolbar, .injection-controls { grid-template-columns: repeat(5, minmax(120px, 1fr)); }
+  .workspace { min-height: 620px; }
+}
+
+@media (max-width: 760px) {
+  .toolbar, .injection-controls { grid-template-columns: 1fr 1fr; }
+  .workspace { min-height: 820px; grid-template-columns: 1fr; }
+  .plots { min-height: 580px; }
+  aside { border-left: 0; border-top: 1px solid var(--line); }
+}

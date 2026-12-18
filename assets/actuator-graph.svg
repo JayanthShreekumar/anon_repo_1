@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 365" role="img" aria-labelledby="title description">
+  <title id="title">Reduced DAMADICS actuator graph</title>
+  <desc id="description">Controller command CV feeds a positioning mediator and rod displacement X. X feeds a flow mediator and flow F. Pressure P1, pressure P2, and temperature T feed both mediators.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#77849a"/></marker></defs>
+  <g fill="none" stroke="#77849a" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M78 200H151"/><path d="M229 200H318"/><path d="M382 200H471"/><path d="M549 200H622"/>
+    <path d="M327 120C280 120 246 145 216 170"/><path d="M373 120C420 120 454 145 484 170"/>
+    <path d="M327 42C246 35 190 92 190 158"/><path d="M373 42C454 35 510 92 510 158"/>
+    <path d="M327 312C274 312 239 275 215 231"/><path d="M373 312C426 312 461 275 485 231"/>
+  </g>
+  <g stroke="#77849a" stroke-width="1.8" fill="#fff">
+    <circle cx="50" cy="200" r="27"/><circle cx="350" cy="120" r="25"/><circle cx="350" cy="42" r="25"/><circle cx="350" cy="312" r="25"/>
+  </g>
+  <g stroke="#9aa6b9" stroke-width="1.8" stroke-dasharray="5 4" fill="#f3f5f9"><circle cx="190" cy="200" r="37"/><circle cx="510" cy="200" r="37"/></g>
+  <g stroke="#3d5597" stroke-width="2.5" fill="#e9eef9"><circle cx="350" cy="200" r="29"/><circle cx="650" cy="200" r="29"/></g>
+  <g text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-size="25" fill="#344256">
+    <text x="50" y="200">CV</text>
+    <text x="350" y="120">P<tspan baseline-shift="sub" font-size="15">1</tspan></text>
+    <text x="350" y="42">P<tspan baseline-shift="sub" font-size="15">2</tspan></text>
+    <text x="350" y="312">T</text>
+    <text x="190" y="200">M<tspan baseline-shift="sub" font-size="13">pos</tspan></text>
+    <text x="510" y="200">M<tspan baseline-shift="sub" font-size="13">flow</tspan></text>
+    <text x="350" y="200" fill="#3d5597">X</text><text x="650" y="200" fill="#3d5597">F</text>
+  </g>
+</svg>

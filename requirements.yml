@@ -1,0 +1,22 @@
+name: vae-scm
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Model training and inference.
+      - torch==2.13.0
+      - onnx==1.22.0
+      - onnxruntime==1.28.0
+      - onnxscript==0.7.1
+
+      # Data processing and visualization.
+      - numpy==2.5.2
+      - pandas==3.0.5
+      - matplotlib==3.11.1
+
+      # Experiment tracking.
+      - wandb==0.28.2

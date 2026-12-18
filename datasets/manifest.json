@@ -1,0 +1,434 @@
+{
+  "damadics/files/01112001.txt": {
+    "sha256": "a1bd2aeb6d41c43e7435baa76fc0849e13ed454c3e352985e996a6d14f26ffb1",
+    "bytes": 15172601,
+    "gzip_sha256": "3c51af0200bd7efb9b7435d32d801f71152308426f1f07ba9d8c7e9cb57d2424",
+    "gzip_bytes": 2832610
+  },
+  "damadics/files/02112001.txt": {
+    "sha256": "e5ef7ab4f3024280335f72efac74b71c6571081e3490773e40dae01d2f2481ca",
+    "bytes": 15642198,
+    "gzip_sha256": "1538391ca63369a3793e45703dd58d468c7a74ba8700fecb87dc6a8685a229a0",
+    "gzip_bytes": 3188269
+  },
+  "damadics/files/03112001.txt": {
+    "sha256": "62ff283b1edef1278df7693be54b7738e5b781aa60fb7abe626c6c5809bc50b5",
+    "bytes": 16028095,
+    "gzip_sha256": "50f3e72f68cb7799f3c7c9ac1997b7ed81a3a1488178b64ddb060239f570658d",
+    "gzip_bytes": 3624614
+  },
+  "damadics/files/04112001.txt": {
+    "sha256": "cfcfed7f6e3a63e0ecb9bd8d2a7d99a0c42fb54221fb83bbe780a541f5c3641e",
+    "bytes": 16042102,
+    "gzip_sha256": "59d20b375fedbafa9170538bc33e09a6be7df0388c07b9979b1cb189c064909c",
+    "gzip_bytes": 3650157
+  },
+  "damadics/files/05112001.txt": {
+    "sha256": "2954a1cb4b5d87b78dd8f403184222de10072473b008a5f5d382acc3dd5b45ad",
+    "bytes": 16032396,
+    "gzip_sha256": "33350a0592882d32f770c32fd9b4f3129bf12a8eb1c56ca9b653e2e7dd696d17",
+    "gzip_bytes": 3659363
+  },
+  "damadics/files/06112001.txt": {
+    "sha256": "34646225dfb5182ddb7ac6fbada5249e09c10c200f330d463b93863ed43272f4",
+    "bytes": 16031698,
+    "gzip_sha256": "9fb7ca2e2ce0ccb985ff2e8ac463ca19cc0568344c6e19af90305b85eefea9c7",
+    "gzip_bytes": 3676256
+  },
+  "damadics/files/07112001.txt": {
+    "sha256": "5cec0a25c5d4209ea6e589db52e95a1e8c1b27ad7cb11f3f652bae7448089044",
+    "bytes": 16035609,
+    "gzip_sha256": "5d6f76c54aa88e2e37f9bcb4407df88a572d4032746952114a57fd66cf5ae42e",
+    "gzip_bytes": 3694306
+  },
+  "damadics/files/08112001.txt": {
+    "sha256": "d391c486c4a4615bb203dd419a02962b8e67da371304adb405556cf44bec57d2",
+    "bytes": 16045791,
+    "gzip_sha256": "35f71fd216a3b8f98a76ff7b2a0609da64832d66893221ce1fdf1998e06cee51",
+    "gzip_bytes": 3664034
+  },
+  "damadics/files/09112001.txt": {
+    "sha256": "b3af2f899fe23c2826a0821fd9024a9dcc6c1a7f99e2191b752bb6b4a218d488",
+    "bytes": 16047599,
+    "gzip_sha256": "685a6debde625216405a1c34242a2b2d3c276c26de0aa94ae9e94a208cbca53d",
+    "gzip_bytes": 3692364
+  },
+  "damadics/files/10112001.txt": {
+    "sha256": "9d3158700835ee012710ebc4f451ddb8e5ec19487502f972ae8fff4c21ee6dfe",
+    "bytes": 16053794,
+    "gzip_sha256": "b17d3aee37075dcebbb00573dc3a653e055ec9ddda2f3a6bdfd4a4fa95cab88b",
+    "gzip_bytes": 3660063
+  },
+  "damadics/files/11112001.txt": {
+    "sha256": "ad96d8ca416efb03816cd644dc0daa1abe69502a20fbae12f04c8141f61e3552",
+    "bytes": 16051922,
+    "gzip_sha256": "a7c570d4e1159ff197da47d65f7d73365ba8ffd22b1c33daec864bde6884880b",
+    "gzip_bytes": 3661359
+  },
+  "damadics/files/12112001.txt": {
+    "sha256": "75d9af46d6705e984b9841a1c490fe42368ffb0b0bdbf9032f085bff3868e07c",
+    "bytes": 16045994,
+    "gzip_sha256": "58ba9c14a7744aa365fc8b934f3ba412dd8143f8877adcec349a61a851f0b135",
+    "gzip_bytes": 3673631
+  },
+  "damadics/files/13112001.txt": {
+    "sha256": "b4d4d6d5754813396bc1035155551d318cde0d6dc8cf421d9888b4f3479d86f1",
+    "bytes": 16012729,
+    "gzip_sha256": "57e75d23186711a11e2123fc58edecd8b0eb4c2e385a66b5a9dd512c29cf7d45",
+    "gzip_bytes": 3641728
+  },
+  "damadics/files/14112001.txt": {
+    "sha256": "4dfb9fbf4fca55980e7beb64f063a5c5d9eba30c1223654b8c9d97d7530efc01",
+    "bytes": 16025883,
+    "gzip_sha256": "7f4afabf969466b0de74dd873f89cc0f84fa508e7fb3d527fb33373c4594bbce",
+    "gzip_bytes": 3661896
+  },
+  "damadics/files/15112001.txt": {
+    "sha256": "a7f517ab57414d1ad5dfc0722ffea8814330042bc62e9e5b9037b36532661afb",
+    "bytes": 16052574,
+    "gzip_sha256": "a9410bb680056e01a6c2946c1ed8025ddf91a6d3a95c7f1ba6cf1d1e92b7787a",
+    "gzip_bytes": 3758628
+  },
+  "damadics/files/16112001.txt": {
+    "sha256": "ff95ef4efabbd0c84375e616911c4abf85231cf4b34a0c835256fcff900575c5",
+    "bytes": 16044825,
+    "gzip_sha256": "02aa889c6c40f406e2b2e94cfb01bbc9563ce035bbbd07a8581e00181eb4ec7c",
+    "gzip_bytes": 3677232
+  },
+  "damadics/files/17112001.txt": {
+    "sha256": "2744046eedf781c157f0bc02db96be2b3651063112d04d2e80f56260594b1538",
+    "bytes": 16047143,
+    "gzip_sha256": "fdca8742699d3f29f7ca90733d376c0ab22953c415be78adb7dd553f9bb58bdd",
+    "gzip_bytes": 3663179
+  },
+  "damadics/files/18112001.txt": {
+    "sha256": "be49eb1b2b6efbeeb34dd70aea84a13a0f85f07686b4eca04d3b14ac0dbbef44",
+    "bytes": 16035239,
+    "gzip_sha256": "4f0db5a59ac5df9d9d4f66255bdcb09b27ede24bb11931426cccf83fefdfc829",
+    "gzip_bytes": 3682847
+  },
+  "damadics/files/19112001.txt": {
+    "sha256": "c1c967ea93f50156d11522519e6250912df5f2fa2130341c10286b4fa79a0090",
+    "bytes": 16038783,
+    "gzip_sha256": "cf22a57f2adb2e2330025f58104c122fcec20111c06caa1bc2eed28171f7b911",
+    "gzip_bytes": 3685970
+  },
+  "damadics/files/20112001.txt": {
+    "sha256": "8ce1310dcfb8f4907aecc2414dc8dbd013b382cf9fc08e45b2e740b74f9fec79",
+    "bytes": 15999979,
+    "gzip_sha256": "c73e9a04facd2a01e1845d3f678412ca0964cb616b96054c817a0a6108990640",
+    "gzip_bytes": 3668235
+  },
+  "damadics/files/21112001.txt": {
+    "sha256": "f81d4a0eaa8cec4b4a1f56ee2db0f4f731b265ee23663a0bbefb1c590af7f1a3",
+    "bytes": 16049396,
+    "gzip_sha256": "af0f71ec828a217be5c6a6800b6c95f44ac9677a891c880fbf0aff5a7fad9635",
+    "gzip_bytes": 3668728
+  },
+  "damadics/files/22112001.txt": {
+    "sha256": "3065160db8e70e4f332d9553e87d9f59d01de5c11ee7bd968d9c002dde1431f8",
+    "bytes": 16034368,
+    "gzip_sha256": "7f6ef172cf68c7ff7a63654226198723346f58eb4f57f5a216ef195815f80c85",
+    "gzip_bytes": 3695317
+  },
+  "damadics/files/29102001.txt": {
+    "sha256": "2b844ae03b18e258092d11be07e63a309a3e071aafff452f8488d9897052605b",
+    "bytes": 16044195,
+    "gzip_sha256": "9d4fe705ce10c16c9303405685e5270ae13931f8d5723554cbc8242b7126d97c",
+    "gzip_bytes": 3627779
+  },
+  "damadics/files/30102001.txt": {
+    "sha256": "75706a15cff60b132ae7fd291ce08a06bb0ef0df6ed65a15cb05fe18889363d1",
+    "bytes": 15997480,
+    "gzip_sha256": "3a0d883b169e89ecbc73212a7c591f454029cf546e575d9f715cdfd2b1e11c4f",
+    "gzip_bytes": 3620045
+  },
+  "damadics/files/31102001.txt": {
+    "sha256": "50e8cc555b123defbea69c5a6e7d6cb04ebc9f39440bd9b41025cbc64ceb19bf",
+    "bytes": 15549460,
+    "gzip_sha256": "5aad136741fbb3162f25460aa6743ceb00b361d18b2870be3d88bd741b218928",
+    "gzip_bytes": 3181234
+  },
+  "wr_data/test/Telemetry Log_2025-10-16_06-35-49UTC_mk2-30.txt": {
+    "sha256": "ee07fab3f4ee16841e1fbbdad6621fdc12ebaeec20216bfaaf0db83a52ff208b",
+    "bytes": 17620601,
+    "gzip_sha256": "d8eb4bc7a66b1df3bb38c166543e16b8328a2605d3aa1ea69bb5038ef8dcd6d6",
+    "gzip_bytes": 3025918
+  },
+  "wr_data/test/Telemetry Log_2025-10-28_15-24-57UTC_mk2-30.txt": {
+    "sha256": "ac6d5c3b1431acfe33c9139f5ce45e6b6f1ee15b93c8aff920f465cb2e800790",
+    "bytes": 3329225,
+    "gzip_sha256": "f055d48a587ad7480cb2a66fedec4b327c90ab822f6382c2aafcd4d3eac55f16",
+    "gzip_bytes": 506566
+  },
+  "wr_data/test/Telemetry Log_2025-11-13_10-40-30UTC_mk2-30.txt": {
+    "sha256": "a7d3ee00047fe63c47f8f38c3b7d96f4eb15432d7f54c2b025241c5b2c7a1842",
+    "bytes": 6571683,
+    "gzip_sha256": "185d61ae71d3f2134fcd7227c1f4178112a033a6ffd889cd46c9688b15e3b2a1",
+    "gzip_bytes": 1208242
+  },
+  "wr_data/test/Telemetry Log_2026-05-08_09-01-15UTC_mk2-31.txt": {
+    "sha256": "699e2593d8c1990fed0507ddd215b22ce71192ab5e5f52e2f2a08bb0942f472e",
+    "bytes": 5679360,
+    "gzip_sha256": "6887b8b7159b8f3c5dee8f8dff9b5341da894e2d8401ec0a69a292a015193bca",
+    "gzip_bytes": 686569
+  },
+  "wr_data/test/Telemetry Log_2026-05-14_16-12-05UTC_mk2-31.txt": {
+    "sha256": "189dd52b1496055196db5e52cad183a9a3fbe9da7a0e36a2f81f63bb4c6b6d1f",
+    "bytes": 3899514,
+    "gzip_sha256": "00eb6c8e58db660efc3bc1c00e1331ee2b28f61e9a5f74f702a72f8d3f34cd3f",
+    "gzip_bytes": 377096
+  },
+  "wr_data/test/Telemetry Log_2026-07-23_08-40-12UTC_mk2-31.txt": {
+    "sha256": "3a02a23c905c9fdbf35e2ec55a244c44471521d536d8ea5f44021e0ee2b51cc7",
+    "bytes": 6913233,
+    "gzip_sha256": "44ead733cc9b16bba22bf26ffb47b9c9e10aabc3ed3934424eb5405bbd8c97b5",
+    "gzip_bytes": 1378051
+  },
+  "wr_data/test/Telemetry Log_2026-07-24_08-26-25UTC_mk2-31.txt": {
+    "sha256": "50a1ef216cb763b7b1586d06f575c4c041e0230097c0a3812d7ca2773ae52af9",
+    "bytes": 4928093,
+    "gzip_sha256": "3decc81b35c8a47ba89f300e7de122e16876afbddf457b8e786f0f00723b98dd",
+    "gzip_bytes": 965287
+  },
+  "wr_data/train/Telemetry Log_2025-09-03_14-28-43UTC_mk2-13.txt": {
+    "sha256": "d0374133c412ffbf0b7c5b09d5828d815ffd43ffb8050de1d9c14cf60a4dc397",
+    "bytes": 4482226,
+    "gzip_sha256": "37d84f906b3b9a2967347cc9aa3996f114a9ff4ea30a928c3abdd2adc4962028",
+    "gzip_bytes": 822637
+  },
+  "wr_data/train/Telemetry Log_2025-10-08_11-36-13UTC_mk2-30.txt": {
+    "sha256": "e889b8505cb881b563b2cb5592c6a26ac9901d41ddec8f3513ef3736633d6eba",
+    "bytes": 4998009,
+    "gzip_sha256": "3aab4983bba8e5752f284cbfc6e0363a11352373d70017d6c52cd221ee909d0b",
+    "gzip_bytes": 816656
+  },
+  "wr_data/train/Telemetry Log_2025-10-09_08-56-23UTC_mk2-30.txt": {
+    "sha256": "b85979b30e6552944ff7f7edb9ec877da8a077354626168e96de7fd61ce3b25a",
+    "bytes": 10586458,
+    "gzip_sha256": "e039133f9871d774a255a020998416a483a2b8f7e13fb4fb33dea40501eb0055",
+    "gzip_bytes": 1922912
+  },
+  "wr_data/train/Telemetry Log_2025-10-14_11-42-40UTC_mk2-26.txt": {
+    "sha256": "fcda7787ca16d6b33a20d3b384941637b5c2d0f533dcb1db0785092764fad8fa",
+    "bytes": 4706436,
+    "gzip_sha256": "11f77d052b4de4db3bfcbef424a731f3baa9dd30fedcb4ee3b3a431156030635",
+    "gzip_bytes": 550270
+  },
+  "wr_data/train/Telemetry Log_2025-10-29_14-41-42UTC_mk2-30.txt": {
+    "sha256": "2b7cd960e3f83411df940d4e81870ef20240c31e42eb5564f3d0d825f8be68e0",
+    "bytes": 2236698,
+    "gzip_sha256": "a47ea67cce37452128b9fa03cc02de622cd9a02765d33dabd7ca890662a009bf",
+    "gzip_bytes": 394098
+  },
+  "wr_data/train/Telemetry Log_2025-10-30_09-50-31UTC_mk2-30.txt": {
+    "sha256": "f0566b8ab4334b5f7b4e81196eff7b44f1737337f43d9651988fda83355f8bf8",
+    "bytes": 4233661,
+    "gzip_sha256": "6a2a69d9795ceabdc7a9045414b2e868121a26f32cac07a71a006d6e7b7fceba",
+    "gzip_bytes": 828185
+  },
+  "wr_data/train/Telemetry Log_2025-11-26_13-09-58UTC_mk2-31.txt": {
+    "sha256": "c5483a62733cbb4d57284287feeabc2ffc8907da9b9769fda7b0c76904ff1602",
+    "bytes": 1925252,
+    "gzip_sha256": "50758c312d2a402a3cd2901f384b4282aa24777ad7071aeddfd6e2821b3efd89",
+    "gzip_bytes": 248058
+  },
+  "wr_data/train/Telemetry Log_2025-12-02_13-46-20UTC_mk2-31.txt": {
+    "sha256": "2ebc351c3d0ebdbc76f23fcff4d37758c60fa138be26cde02d94dedd050e4813",
+    "bytes": 2348170,
+    "gzip_sha256": "0ed9c4c890159d41758a9732f636246077a3cd26bdc0ff0e12b79bc721adf0e3",
+    "gzip_bytes": 457359
+  },
+  "wr_data/train/Telemetry Log_2025-12-10_14-31-08UTC_mk2-34.txt": {
+    "sha256": "3fedae2597e553935dad668991cb7bc4b8e3ad3d471b06eb23aca4c1ecce2896",
+    "bytes": 2017888,
+    "gzip_sha256": "3310ae817ca92ba68c1bd084874969776c7a855a9baba279b3b93729380843c2",
+    "gzip_bytes": 254302
+  },
+  "wr_data/train/Telemetry Log_2025-12-15_11-26-39UTC_mk2-34.txt": {
+    "sha256": "f18362ad271ccad00bd1685c127cee8b86a78b1bada83ad67d5251d649de1101",
+    "bytes": 3615132,
+    "gzip_sha256": "5ce899d74d26e7392c39df68fba61fee512b0a8fa826137851bcebd2940bf723",
+    "gzip_bytes": 629477
+  },
+  "wr_data/train/Telemetry Log_2025-12-15_13-49-51UTC_mk2-34.txt": {
+    "sha256": "00d79fe418f5991ebeb703f45ea92f0c39d7d723de30df24343bc1bd20cb7094",
+    "bytes": 1732378,
+    "gzip_sha256": "ccc828e0259f7002ae29d378eb2670fa6115aa6f7dfec23ee243fb35ba502b08",
+    "gzip_bytes": 256844
+  },
+  "wr_data/train/Telemetry Log_2025-12-19_09-01-54UTC_mk2-34.txt": {
+    "sha256": "9b0159ad5750339a9490ccaad5036816f5cf741ee0f1a847221df0db5f1321aa",
+    "bytes": 7018357,
+    "gzip_sha256": "e62836585b0b5de13d086b79d96fc3e08b3abc541bd668390178af4320c033c4",
+    "gzip_bytes": 1328311
+  },
+  "wr_data/train/Telemetry Log_2026-01-15_12-08-59UTC_mk2-33.txt": {
+    "sha256": "b143ead6d538db1cba1d368650dfb03da50619df1abe4f26e0f4ac9b0a14eb12",
+    "bytes": 1761530,
+    "gzip_sha256": "c385c7faf0d669c395876dd624162536cd2b0a50641bbd0181e60553c8b19550",
+    "gzip_bytes": 236304
+  },
+  "wr_data/train/Telemetry Log_2026-01-21_07-34-31UTC_mk2-33.txt": {
+    "sha256": "e8ab26077abb9a97564ee87a9eaa0a411c1fc63b4961db8a7ae9a0f6531a85e9",
+    "bytes": 1286549,
+    "gzip_sha256": "7d338d0b3da78550d9f5e6938373184eee133ad96c71446706fda633bb406cd8",
+    "gzip_bytes": 197225
+  },
+  "wr_data/train/Telemetry Log_2026-01-22_09-16-04UTC_mk2-33.txt": {
+    "sha256": "11c5bdf13908c07f78735bd15bf05b065b4faa9bcecac451cbf72337354c8051",
+    "bytes": 2380190,
+    "gzip_sha256": "1b36ec091dcba83ddd5ea2e52c1ffea3853c71f40d0d397bdc569a167fcd6322",
+    "gzip_bytes": 459222
+  },
+  "wr_data/train/Telemetry Log_2026-01-26_12-34-39UTC_mk2-33.txt": {
+    "sha256": "d03d7379fb915bf82bbb3651727eb4d2a606fecb441821d7849527943b5bc096",
+    "bytes": 2941686,
+    "gzip_sha256": "8a7ffa5955ec4ff72ca71b9b8f95df82d437d688f37d4fcee4cdcae656bffc18",
+    "gzip_bytes": 469310
+  },
+  "wr_data/train/Telemetry Log_2026-02-27_16-03-31UTC_mk2-36.txt": {
+    "sha256": "905aab586bc4ec2bb5b5cfa44d613783013581c6465629d8e3b67cf9c9218abe",
+    "bytes": 2618942,
+    "gzip_sha256": "824ad7d849710baaeba187555567396a4353ff4038945178d8d9c886f804b269",
+    "gzip_bytes": 487904
+  },
+  "wr_data/train/Telemetry Log_2026-05-06_14-24-32UTC_mk2-31.txt": {
+    "sha256": "912676aec1938ebd19027cda41792ea1b2134c85527a22bbb290eafd46dd65d9",
+    "bytes": 6407037,
+    "gzip_sha256": "63b48d0a394b964a03fa179af951944300618d125017982aa3552de4a861f6fb",
+    "gzip_bytes": 878392
+  },
+  "wr_data/train/Telemetry Log_2026-05-07_09-46-07UTC_mk2-31.txt": {
+    "sha256": "f80a0a6592bedd8b72a8cf99dad3eae2b8fbbf7c4e51660ca7fb53153956d609",
+    "bytes": 5716914,
+    "gzip_sha256": "518b02f3e661b29201230a8eb75a8e55ca025089a6b61ab1b9d87915f58f4d17",
+    "gzip_bytes": 702327
+  },
+  "wr_data/train/Telemetry Log_2026-05-08_13-29-43UTC_mk2-31.txt": {
+    "sha256": "e53c7cdeaa6a3182eaea25081184418cebd412fb656b3fbcfb9b44d221267028",
+    "bytes": 2929398,
+    "gzip_sha256": "70b49bf96ede94b9fd346d7b54e49fd8b689ae4257800565f9d80ebcc43301af",
+    "gzip_bytes": 363110
+  },
+  "wr_data/train/Telemetry Log_2026-05-15_08-06-02UTC_mk2-31.txt": {
+    "sha256": "b376f716ff08c38c767d3f7298b9a0be6c687e37cf1728006bd167a0d680a1a4",
+    "bytes": 3997642,
+    "gzip_sha256": "ff698037b3a996a3a5009066869138353780f6f04e73b095588994858dfc833f",
+    "gzip_bytes": 408762
+  },
+  "wr_data/train/Telemetry Log_2026-05-23_07-02-53UTC_mk2-34.txt": {
+    "sha256": "9cac847d3d83c38cb1e0205fe04a6f3de571d96661abe839ec8d635930ea8094",
+    "bytes": 3651812,
+    "gzip_sha256": "b37ff708c271c72d81f5b3ef196fb07deae1e7d98efaa12d723cb06e31052bff",
+    "gzip_bytes": 706460
+  },
+  "wr_data/train/Telemetry Log_2026-05-24_04-11-15UTC_mk2-34.txt": {
+    "sha256": "b7174b90b417f1b25b3d8658a2d05d931bb59c3dad546a63c376c99bf8056ad7",
+    "bytes": 3564079,
+    "gzip_sha256": "8d561ec442a65d35a081a01d827f44bfe8e998730b86363c3e1a42dcd55748c1",
+    "gzip_bytes": 644647
+  },
+  "wr_data/train/Telemetry Log_2026-05-27_04-14-35UTC_mk2-34.txt": {
+    "sha256": "7f0f7ec776b7b4e8a6716be278e31a737e1ba953cca03ed63d10dcff34a24214",
+    "bytes": 2572939,
+    "gzip_sha256": "306b6edd9efa9897844a115733345280af22827bbc01e17f26051a0f1e6c21c4",
+    "gzip_bytes": 467238
+  },
+  "wr_data/train/Telemetry Log_2026-05-27_07-29-43UTC_mk2-34.txt": {
+    "sha256": "5cbd1a67f7bc3db1eb34b2ba4a30a56413616e9b99e5971cccda4f16bb7e4e41",
+    "bytes": 1787969,
+    "gzip_sha256": "0fe85278145ac91ddd46e8b43eac105c20c195b71a36104fae95e5ebdb5f1a11",
+    "gzip_bytes": 343022
+  },
+  "wr_data/train/Telemetry Log_2026-05-31_07-12-49UTC_mk2-34.txt": {
+    "sha256": "5b5d45baf26ba1c1f06f74176f9bbb3903734e8642ccf2d15b512e9f8e756f54",
+    "bytes": 1144080,
+    "gzip_sha256": "59d9da2f29488c2294a52c3680ccc80d3cb72d4c2870ed47a2c92eabb3abf3e8",
+    "gzip_bytes": 191484
+  },
+  "wr_data/train/Telemetry Log_2026-06-01_05-05-18UTC_mk2-34.txt": {
+    "sha256": "e61bf51c9b6068dbbdec68e1af69313dcedf7ac52042d6f9feb19fe00d2a7867",
+    "bytes": 2855137,
+    "gzip_sha256": "cfd492afacf608a2f1c1e1deeb1fef870434cd1050f4b719379196c2b83f6a1d",
+    "gzip_bytes": 539404
+  },
+  "wr_data/train/Telemetry Log_2026-07-08_09-11-10UTC_mk2-31.txt": {
+    "sha256": "e2778c3782749674eab5e2b58b9f5e8f862e94311b7e599a5b7327b8a28da1f3",
+    "bytes": 1072200,
+    "gzip_sha256": "ea4557ad559e4b94c0a3c8c3b73ad96e8f95749c9a47b5227153ec95669ed82a",
+    "gzip_bytes": 164093
+  },
+  "wr_data/train/Telemetry Log_2026-07-15_08-36-43UTC_mk2-31.txt": {
+    "sha256": "72db44ec76e718068ac0a57b33637097657d835272455ca74d7f69887c74ea73",
+    "bytes": 6231641,
+    "gzip_sha256": "26e795f6a7ac9583cd06b3da8dc414e6b742fee759118650818feb915e5b6999",
+    "gzip_bytes": 1222066
+  },
+  "wr_data/train/Telemetry Log_2026-07-16_08-17-16UTC_mk2-31.txt": {
+    "sha256": "4097959005a11ced93e1226bababce7942b750e5516b0cdc7f7eb34541ba27a1",
+    "bytes": 1066653,
+    "gzip_sha256": "ede853d91f8e18a4c2d443a84386686e1571cd0cc38ef8e0282e845090abfb45",
+    "gzip_bytes": 163603
+  },
+  "wr_data/train/Telemetry Log_2026-07-16_11-02-03UTC_mk2-31.txt": {
+    "sha256": "7bc665ffff8408a3d888f620f89381b4c85221ac1dc83a5dab93ef0a7c063b22",
+    "bytes": 1650799,
+    "gzip_sha256": "9246d1dd3bb8f251d69754061a43908e874190ae1114deb314371d74f4eb5bbd",
+    "gzip_bytes": 264508
+  },
+  "wr_data/train/Telemetry Log_2026-07-16_14-19-04UTC_mk2-31.txt": {
+    "sha256": "1a77ed3e8354669817ae36164fb1a40311c3323053d068c71fb8c1b2bfe97f0f",
+    "bytes": 2592159,
+    "gzip_sha256": "70f41de62ba29f3f2ffb98ed368f06177ebcaf3b0009a83761cc37facb454704",
+    "gzip_bytes": 489386
+  },
+  "wr_data/train/Telemetry Log_2026-07-22_09-09-49UTC_mk2-31.txt": {
+    "sha256": "f20690d09e7556fb9f8d2bcb16b6d47136f748954e55fb3608519e4468f3f00e",
+    "bytes": 4552224,
+    "gzip_sha256": "15967e6fce0c3e6a8b1a92ca3abc8ce33b96d60f95b52f423e808e880c0065e0",
+    "gzip_bytes": 862285
+  },
+  "wr_data/train/Telemetry Log_2026-07-22_12-35-48UTC_mk2-31.txt": {
+    "sha256": "990635e29aef3014440a6bad9c7ac7e1d9a8d873bcd24d4cc0250bff6d41c0d1",
+    "bytes": 6632540,
+    "gzip_sha256": "7d82d03522b3892e65aba0eb82e33cecfbd1bee0855827dec481063a2cc3e90e",
+    "gzip_bytes": 1328238
+  },
+  "wr_data/val/Telemetry Log_2025-10-28_10-01-04UTC_mk2-30.txt": {
+    "sha256": "f054c3af2f456de680abbb24d9f196f6e70f595262174664ead6a8d5fd96e22e",
+    "bytes": 3750605,
+    "gzip_sha256": "623139ca36595541a4c08e87a19e5000e4c5f5a243f78325be6807d457ef95d4",
+    "gzip_bytes": 688612
+  },
+  "wr_data/val/Telemetry Log_2026-01-14_14-21-24UTC_mk2-35.txt": {
+    "sha256": "7be7847bc2ab0ba09a1904d0aba84ef6c0af8c0dcacb50ec971136bdd897d8ce",
+    "bytes": 4170712,
+    "gzip_sha256": "0a9a20981c2cba86a09fddbb3bff146dd6de217bb71829cd84fca5d11c66f7f4",
+    "gzip_bytes": 806993
+  },
+  "wr_data/val/Telemetry Log_2026-02-04_11-02-17UTC_mk2-30.txt": {
+    "sha256": "c9f821a8ada9f5395df7260939a1e9108f3ebc49e85f117d64eb7ae376c18ca0",
+    "bytes": 4065672,
+    "gzip_sha256": "3bb9ed787768c7862d2b3c751aaa7432adce2cfb4e06c72f701c76ccd61cead8",
+    "gzip_bytes": 755282
+  },
+  "wr_data/val/Telemetry Log_2026-02-23_10-24-10UTC_mk2-24.txt": {
+    "sha256": "e7b7862af0fc792f6fafe6c6dfc8e6cecffdbb1bd12c0113345b74ec57f2e641",
+    "bytes": 2668789,
+    "gzip_sha256": "d2f6df96db316000d67f21346eb2ea4a6bd8df70a0351d7fc12b0e6f87793edd",
+    "gzip_bytes": 415993
+  },
+  "wr_data/val/Telemetry Log_2026-05-07_14-46-00UTC_mk2-31.txt": {
+    "sha256": "9b0cf5caae76a916972cd651b4b9f433fb65a10feb6d595f0ed7aa47b50f492f",
+    "bytes": 6119134,
+    "gzip_sha256": "2db03d64774100ea8b843a078547c8f1b0e30f2c6b51b97e389ba8dbf3327b17",
+    "gzip_bytes": 781403
+  },
+  "wr_data/val/Telemetry Log_2026-07-23_13-59-50UTC_mk2-31.txt": {
+    "sha256": "e4f08ae236dcc577f0a758d15ddbc2af2d1e9c5c3dda1ec3d0a95cd4d5e17cd0",
+    "bytes": 5310283,
+    "gzip_sha256": "e9ffc345f39518dc135a9954f8c4a598778c44ce80bd0c9b4cc14a80b2b90702",
+    "gzip_bytes": 1040157
+  }
+}

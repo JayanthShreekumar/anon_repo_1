@@ -1,0 +1,178 @@
+# RQ5 training, validation, and nominal testing.
+# Paths are relative to the repository root. Raw recordings are never rewritten.
+[data]
+data_dir = "datasets/damadics/files"
+split_dir = "RQ5/splits"
+# Train/val/test use background days; anomaly.txt is held out for later.
+actuator = 1 # 1, 2 or 3; channel names stay CV, P1, P2, T, X, F.
+normalize = true
+
+[graph]
+name = "damadics_actuator"
+description = "Reduced actuator DAG with nominal air supply and a closed bypass."
+nodes = ["CV", "P1", "P2", "T", "M_pos", "X", "M_flow", "F"]
+edges = [
+  ["CV", "M_pos"], ["P1", "M_pos"], ["P2", "M_pos"], ["T", "M_pos"],
+  ["M_pos", "X"],
+  ["X", "M_flow"], ["P1", "M_flow"], ["P2", "M_flow"], ["T", "M_flow"],
+  ["M_flow", "F"]
+]
+target_node = "F"
+masked_reconstruction_nodes = ["X", "F"]
+
+[state_space]
+contemporaneous = true
+temporal_self_edges = true
+default_sample_rate_hz = 1.0 # Native sampling; the loader asserts this remains 1 Hz.
+default_context_seconds = 16.0
+default_stride_seconds = 16.0 # Training and streaming evaluation use this stride.
+default_chunk_length = 8
+default_regular_chunk_stride = 8 # Non-overlapping training chunks, in windows.
+default_transition_chunk_stride = 8 # Graph schema field; no regime oversampling here.
+
+[dataloader]
+batch_size = 256
+num_workers = 0
+shuffle_train = true
+
+# Model/training defaults follow the existing PIC-VAE configuration.
+# Run with python -B -m RQ5.train --config RQ5/damadics.toml.
+[experiment]
+name = "rq5_damadics"
+output_dir = "outputs/rq5"
+seed = 7
+deterministic = false
+
+[model]
+latent_dim = 8
+hidden_dim = 256
+
+[model.masked_reconstruction]
+enabled = true
+use_observed_target_history = true
+skip_initial_window = true
+
+[model.encoder]
+num_hidden_layers = 2
+use_node_embedding = true
+
+[model.decoder]
+num_hidden_layers = 2
+use_node_embedding = true
+
+[model.affine_scm_flow]
+num_hidden_layers = 2
+min_scale = 0.0001
+
+[model.temporal_prior]
+num_hidden_layers = 2
+min_logvar = -6.0
+max_logvar = 1.0
+initial_logvar = -3.5
+condition_on_elapsed_time = false
+
+[model.regime]
+condition_scm = false # A constant compatibility ID is not a measured plant regime.
+embedding_dim = 0
+
+[model.vae]
+min_logvar = -8.0
+max_logvar = 4.0
+initial_logvar = -6.0
+sample_eval = false
+
+[loss]
+objective = "icm_vae_state_space"
+reconstruction_weight = 1.0
+masked_reconstruction_weight = 1.0
+masked_first_difference_weight = 0.0
+masked_target_z_kl_weight = 0.01
+z_kl_weight = 0.01
+epsilon_kl_weight = 0.01
+free_bits_nats = 0.0
+
+[curriculum]
+reconstruction_pretrain_epochs = 100
+dynamic_prior_warmup_epochs = 100
+epsilon_kl_warmup_epochs = 100
+full_vae_epochs = 100
+masked_target_warmup_epochs = 50
+masked_target_finetune_epochs = 100
+
+[training]
+learning_rate = 0.0005
+weight_decay = 0.0
+device = "cuda:0"
+grad_clip_norm = 1.0
+log_every = 20
+eval_every = 100
+save_best = true
+max_train_batches = 0
+# Debug limit for chunk evaluation AND streaming batches per file; 0 scores all.
+max_eval_batches = 0
+
+[streaming_evaluation]
+enabled = true
+every = 100
+num_samples = 300
+batch_size = 64
+# Reserved for later anomaly detection; nominal evaluation does not gate.
+threshold_percentile = 95.0
+interval_levels = [0.5, 0.9]
+plot_every = 500
+
+[wandb]
+enabled = true
+project = "rq5_damadics"
+mode = "online"
+tags = ["rq5", "damadics"]
+log_reconstruction_plots = true
+reconstruction_plot_every = 500
+reconstruction_plot_max_chunks = 4
+reconstruction_plot_max_windows = 4
+reconstruction_table_max_chunks = 12
+reconstruction_plot_channel = "F"
+log_latent_plots = true
+latent_plot_every = 500
+latent_plot_max_chunks = 48
+latent_plot_node = "F"
+
+[nodes.CV]
+label = "controller command"
+kind = "observed"
+channels = ["CV"]
+
+[nodes.P1]
+label = "inlet pressure"
+kind = "observed"
+channels = ["P1"]
+
+[nodes.P2]
+label = "outlet pressure"
+kind = "observed"
+channels = ["P2"]
+
+[nodes.T]
+label = "fluid temperature"
+kind = "observed"
+channels = ["T"]
+
+[nodes.M_pos]
+label = "positioning mechanism"
+kind = "latent_deterministic"
+channels = []
+
+[nodes.X]
+label = "rod displacement"
+kind = "observed"
+channels = ["X"]
+
+[nodes.M_flow]
+label = "valve-flow mechanism"
+kind = "latent_deterministic"
+channels = []
+
+[nodes.F]
+label = "total fluid flow"
+kind = "observed"
+channels = ["F"]

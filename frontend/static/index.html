@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIC-VAE State Monitor</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <!-- Checkpoint identity and calibration compatibility summary. -->
+    <header>
+      <div>
+        <h1>PIC-VAE State Monitor</h1>
+        <p id="modelLine">Loading checkpoint...</p>
+      </div>
+      <div id="calibrationState" class="state">Threshold unavailable</div>
+    </header>
+
+    <!-- Settings changes apply to the live session through /api/settings. -->
+    <section class="toolbar" aria-label="Evaluation controls">
+      <label class="file-control">
+        Test file
+        <select id="fileSelect"></select>
+      </label>
+      <label>
+        Node
+        <select id="targetSelect"></select>
+      </label>
+      <label>
+        Signal view
+        <select id="signalView">
+          <option value="online" selected>Online tail</option>
+          <option value="latest">Latest full window</option>
+        </select>
+      </label>
+      <label title="Validation threshold quantile">
+        Threshold α
+        <select id="alphaSelect">
+          <option value="95">0.95</option>
+          <option value="99">0.99</option>
+        </select>
+      </label>
+      <label title="Consecutive flagged windows required for an alert">
+        Persistence ρ
+        <select id="rhoSelect">
+          <option value="1">1 window</option>
+          <option value="2">2 windows</option>
+          <option value="5" selected>5 windows</option>
+          <option value="10">10 windows</option>
+        </select>
+      </label>
+      <label>
+        Playback
+        <select id="playbackSelect">
+          <option value="20">20x</option>
+          <option value="10" selected>10x</option>
+          <option value="4">4x</option>
+          <option value="2">2x</option>
+          <option value="1">1x</option>
+        </select>
+      </label>
+      <button id="calibrateButton" class="secondary">Calibrate val</button>
+      <button id="evaluateButton">Start / restart</button>
+      <button id="playButton" class="icon" title="Play or pause" disabled aria-label="Play">▶</button>
+    </section>
+
+    <section class="injection-controls" aria-label="Anomaly simulation">
+      <label>
+        Inject into node
+        <select id="injectionNode"></select>
+      </label>
+      <label>
+        Anomaly type
+        <select id="injectionType">
+          <option value="off" selected>Off</option>
+          <option value="zero">Zero</option>
+          <option value="gaussian">Gaussian noise (3σ)</option>
+          <option value="positive_bias">Positive bias (+2σ)</option>
+          <option value="negative_bias">Negative bias (−2σ)</option>
+        </select>
+      </label>
+      <label>
+        Injection mode
+        <select id="injectionMode">
+          <option value="windows">Independent windows</option>
+          <option value="episodes">Sustained episodes</option>
+        </select>
+      </label>
+      <label>
+        <span id="injectionProbabilityLabel">Probability per window</span>
+        <select id="injectionProbability">
+          <option value="0">0%</option>
+          <option value="0.05">5%</option>
+          <option value="0.1">10%</option>
+          <option value="0.2" selected>20%</option>
+          <option value="0.5">50%</option>
+          <option value="1">100%</option>
+        </select>
+      </label>
+      <label>
+        Episode windows
+        <input id="injectionDuration" type="number" min="1" step="1" value="5" disabled>
+      </label>
+      <p id="injectionHint">Changes apply to the next window. The first window stays clean.</p>
+    </section>
+
+    <!-- Slider inspects only samples already evaluated by live playback. -->
+    <section class="timeline">
+      <input id="frameSlider" type="range" min="0" max="0" value="0" disabled>
+      <span id="frameText">No test loaded</span>
+    </section>
+
+    <!-- Canvas plots share the viewport with the selected-sample metric panel. -->
+    <section class="workspace">
+      <div class="plots">
+        <canvas id="signalPlot" aria-label="Observed and reconstructed sensor"></canvas>
+        <canvas id="crpsPlot" aria-label="Window median normalized CRPS and calibrated gate threshold"></canvas>
+      </div>
+      <aside>
+        <p id="activeSettings" class="active-settings"></p>
+        <dl>
+          <div><dt>Observed</dt><dd id="observedValue">-</dd></div>
+          <div><dt>Median</dt><dd id="medianValue">-</dd></div>
+          <div><dt>Raw CRPS (sample)</dt><dd id="crpsValue">-</dd></div>
+          <div><dt>Gate score / threshold</dt><dd id="thresholdValue">-</dd></div>
+          <div><dt>Persistence</dt><dd id="persistenceValue">-</dd></div>
+          <div><dt>Injected / ρ</dt><dd id="injectionValue">-</dd></div>
+          <div><dt>Status</dt><dd id="anomalyValue">-</dd></div>
+        </dl>
+        <div class="legend">
+          <span><i class="actual"></i>Observed</span>
+          <span><i class="clean"></i>Original signal</span>
+          <span><i class="median"></i>Masked median</span>
+          <span><i class="interval"></i>90% interval</span>
+          <span><i class="score"></i>Window gate score</span>
+          <span><i class="threshold"></i>Calibrated threshold</span>
+          <span><i class="true-positive"></i>Green: caught (TP)</span>
+          <span><i class="false-negative"></i>Red: missed (FN)</span>
+          <span><i class="false-positive"></i>Yellow: false alert (FP)</span>
+          <span><i class="injected"></i>Strip: injected window</span>
+          <span>Colors use persistence-adjusted labels.</span>
+          <span><i class="alpha-change"></i>α setting (green)</span>
+          <span><i class="rho-change"></i>ρ setting (blue)</span>
+        </div>
+        <pre id="statusText">Initializing model status...</pre>
+      </aside>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
