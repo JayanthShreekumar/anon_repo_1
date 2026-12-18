@@ -120,18 +120,3 @@ The Uni2TS source is unchanged, retains `moirai/uni2ts/LICENSE.txt`, and is chec
 against `moirai/uni2ts/source_manifest.json`. Pretrained Moirai parameters are
 obtained separately using the model identifier in `moirai/moirai.toml`.
 
-## Local website and checks
-
-```bash
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Open `http://localhost:8000/`. The static website uses `index.html`, `styles.css`,
-and `assets/`; the Python source folders do not change its entry point.
-
-```bash
-python -B -m unittest discover -s tests -v
-```
-
-The Moirai-specific checks live in `moirai/tests/` and require its separate
-environment. No training runs are needed for the synthetic checks.
